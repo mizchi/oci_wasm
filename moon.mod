@@ -1,6 +1,6 @@
 name = "mizchi/oci_wasm"
 
-version = "0.5.1"
+version = "0.5.2"
 
 import {
   "moonbitlang/async@0.22.4",
