@@ -147,7 +147,7 @@ pub async fn fetch_manual_redirect(
     Response::{
       status_code: status,
       response_headers: parse_headers_json(js_response_all_headers(js_resp)),
-      response_body: Bytes::new(0),
+      response_body: b"",
     }
   } else {
     let body = js_response_bytes(js_resp).wait()

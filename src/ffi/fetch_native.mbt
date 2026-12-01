@@ -10,11 +10,11 @@ fn parse_url(url : String) -> (String, String) {
   } else {
     0
   }
-  let rest = url.view(start_offset=prefix).to_owned()
+  let rest = url.exact_view(start=prefix).to_owned()
   match rest.find("/") {
     Some(idx) => {
-      let origin = url.view(end_offset=prefix + idx).to_owned()
-      let path = rest.view(start_offset=idx).to_owned()
+      let origin = url.exact_view(end=prefix + idx).to_owned()
+      let path = rest.exact_view(start=idx).to_owned()
       (origin, path)
     }
     None => (url, "/")
@@ -106,7 +106,7 @@ pub async fn fetch_manual_redirect(
     Response::{
       status_code: status,
       response_headers,
-      response_body: Bytes::new(0),
+      response_body: b"",
     }
   } else {
     let data = client.read_all()

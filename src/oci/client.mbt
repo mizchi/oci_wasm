@@ -171,7 +171,7 @@ async fn verify_digest(
 ) -> Unit raise Error {
   // Only verify sha256 digests
   guard expected_digest.has_prefix("sha256:") else { return }
-  let expected_hex = expected_digest.view(start_offset=7).to_owned()
+  let expected_hex = expected_digest.exact_view(start=7).to_owned()
   let actual_hex = @ffi.sha256_hex(data)
   guard actual_hex == expected_hex else {
     raise Failure::Failure(
