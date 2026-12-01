@@ -93,7 +93,7 @@ pub struct OciDescriptor {
 /// OCI image manifest
 #derive(Eq)
 pub struct OciManifest {
-  schema_version : Int
+  schema_version : Int32
   media_type : String
   config : OciDescriptor
   layers : Array[OciDescriptor]

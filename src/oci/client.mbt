@@ -189,7 +189,7 @@ pub async fn OciClient::get_blob(
   self : OciClient,
   pkg : @types.PackageName,
   digest : String,
-  expected_size? : Int64 = 0L,
+  expected_size~ : Int64 = 0L,
 ) -> Bytes raise Error {
   validate_pkg(pkg)
   guard @types.validate_digest(digest) else {
@@ -230,7 +230,7 @@ pub async fn OciClient::get_blob_text(
   self : OciClient,
   pkg : @types.PackageName,
   digest : String,
-  expected_size? : Int64 = 0L,
+  expected_size~ : Int64 = 0L,
 ) -> String raise Error {
   validate_pkg(pkg)
   guard @types.validate_digest(digest) else {
