@@ -1,12 +1,12 @@
 ///|
 pub struct Response {
-  status_code : Int
+  status_code : Int32
   response_headers : Map[String, String]
   response_body : Bytes
 }
 
 ///|
-pub fn Response::status(self : Response) -> Int {
+pub fn Response::status(self : Response) -> Int32 {
   self.status_code
 }
 

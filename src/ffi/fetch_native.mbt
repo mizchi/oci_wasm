@@ -10,11 +10,11 @@ fn parse_url(url : String) -> (String, String) {
   } else {
     0
   }
-  let rest = url.view(start_offset=prefix).to_owned()
+  let rest = url.exact_view(start=prefix).to_owned()
   match rest.find("/") {
     Some(idx) => {
-      let origin = url.view(end_offset=prefix + idx).to_owned()
-      let path = rest.view(start_offset=idx).to_owned()
+      let origin = url.exact_view(end=prefix + idx).to_owned()
+      let path = rest.exact_view(start=idx).to_owned()
       (origin, path)
     }
     None => (url, "/")
@@ -38,7 +38,7 @@ pub async fn fetch_simple(url : String) -> Response {
 }
 
 ///|
-pub async fn fetch_json(url : String) -> (Int, Json) raise Error {
+pub async fn fetch_json(url : String) -> (Int32, Json) raise Error {
   let response = fetch_simple(url)
   let text = response.text()
   let json = @json.parse(text)
@@ -49,7 +49,7 @@ pub async fn fetch_json(url : String) -> (Int, Json) raise Error {
 pub async fn fetch_json_with_headers(
   url : String,
   headers : Map[String, String],
-) -> (Int, Json, Response) raise Error {
+) -> (Int32, Json, Response) raise Error {
   let (origin, path) = parse_url(url)
   let client = @http.Client(origin)
   let http_resp = client.get(path, extra_headers=http_headers(headers))
@@ -103,11 +103,7 @@ pub async fn fetch_manual_redirect(
     // Redirect - skip body
     client.skip_response_body()
     client.close()
-    Response::{
-      status_code: status,
-      response_headers,
-      response_body: Bytes::new(0),
-    }
+    Response::{ status_code: status, response_headers, response_body: b"", }
   } else {
     let data = client.read_all()
     let body = data.binary()

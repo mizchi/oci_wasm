@@ -21,7 +21,7 @@ extern "js" fn js_fetch_manual_redirect(
   #| async (url, hj) => fetch(url, { headers: JSON.parse(hj), redirect: 'manual' })
 
 ///|
-extern "js" fn js_response_status(response : JsResponse) -> Int =
+extern "js" fn js_response_status(response : JsResponse) -> Int32 =
   #| (r) => r.status
 
 ///|
@@ -99,7 +99,7 @@ pub async fn fetch_simple(url : String) -> Response {
 }
 
 ///|
-pub async fn fetch_json(url : String) -> (Int, Json) raise Error {
+pub async fn fetch_json(url : String) -> (Int32, Json) raise Error {
   let js_resp = js_fetch_simple(url).wait()
   let status = js_response_status(js_resp)
   let text = js_response_text(js_resp).wait()
@@ -111,7 +111,7 @@ pub async fn fetch_json(url : String) -> (Int, Json) raise Error {
 pub async fn fetch_json_with_headers(
   url : String,
   headers : Map[String, String],
-) -> (Int, Json, Response) raise Error {
+) -> (Int32, Json, Response) raise Error {
   let hj = headers_to_json(headers)
   let js_resp = js_fetch_with_headers(url, hj).wait()
   let status = js_response_status(js_resp)
@@ -147,7 +147,7 @@ pub async fn fetch_manual_redirect(
     Response::{
       status_code: status,
       response_headers: parse_headers_json(js_response_all_headers(js_resp)),
-      response_body: Bytes::new(0),
+      response_body: b"",
     }
   } else {
     let body = js_response_bytes(js_resp).wait()

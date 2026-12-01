@@ -66,8 +66,8 @@ pub fn validate_digest(s : String) -> Bool {
       if idx == 0 || idx == s.length() - 1 {
         return false
       }
-      let algo = s.view(end_offset=idx)
-      let hex = s.view(start_offset=idx + 1)
+      let algo = s.exact_view(end=idx)
+      let hex = s.exact_view(start=idx + 1)
       for c in algo {
         if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') {
           continue
@@ -142,15 +142,15 @@ pub fn validate_https_url(url : String) -> Bool {
     return false
   }
   // Extract host part
-  let after_scheme = url.view(start_offset=8).to_owned()
+  let after_scheme = url.exact_view(start=8).to_owned()
   let host_end = match after_scheme.find("/") {
     Some(idx) => idx
     None => after_scheme.length()
   }
-  let host = after_scheme.view(end_offset=host_end).to_owned()
+  let host = after_scheme.exact_view(end=host_end).to_owned()
   // Strip port if present
   let hostname = match host.find(":") {
-    Some(idx) => host.view(end_offset=idx).to_owned()
+    Some(idx) => host.exact_view(end=idx).to_owned()
     None => host
   }
   // Block private/reserved addresses
@@ -166,10 +166,10 @@ pub fn validate_https_url(url : String) -> Bool {
   if hostname.has_prefix("172.") {
     match hostname.find(".") {
       Some(first_dot) => {
-        let rest = hostname.view(start_offset=first_dot + 1).to_owned()
+        let rest = hostname.exact_view(start=first_dot + 1).to_owned()
         match rest.find(".") {
           Some(second_dot) => {
-            let second_octet_str = rest.view(end_offset=second_dot).to_owned()
+            let second_octet_str = rest.exact_view(end=second_dot).to_owned()
             // Parse second octet manually
             let mut val = 0
             let mut valid = true

@@ -1,10 +1,14 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "mizchi/oci_wasm/ffi"
 
-// Values
-pub async fn fetch_json(String) -> (Int, Json)
+import {
+  "moonbitlang/core/json",
+}
 
-pub async fn fetch_json_with_headers(String, Map[String, String]) -> (Int, Json, Response)
+// Values
+pub async fn fetch_json(String) -> (Int32, @json.Json)
+
+pub async fn fetch_json_with_headers(String, Map[String, String]) -> (Int32, @json.Json, Response)
 
 pub async fn fetch_manual_redirect(String, Map[String, String]) -> Response
 
@@ -20,13 +24,13 @@ pub fn url_encode(String) -> String
 
 // Types and methods
 pub struct Response {
-  status_code : Int
+  status_code : Int32
   response_headers : Map[String, String]
   response_body : Bytes
 }
 pub fn Response::bytes(Self) -> Bytes
 pub fn Response::get_header(Self, String) -> String
-pub fn Response::status(Self) -> Int
+pub fn Response::status(Self) -> Int32
 pub fn Response::text(Self) -> String
 
 // Type aliases
